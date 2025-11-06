@@ -5,6 +5,7 @@ Students: Björn, Daniel, Mattias.K, Lukas.S, Vien
 Date: 251021
 """
 # Importing modules
+import re 
 import socket
 import sys
 from tqdm import tqdm
@@ -26,9 +27,6 @@ MAGENTA =Fore.MAGENTA
 BLUE = Fore.BLUE
 RESET = Fore.RESET
 
-# Global list to save ports
-#open_ports = []
-
 # ASCII Banner with color coding
 def banner():
     font = fr"""{MAGENTA}{B_STYLE} 
@@ -49,6 +47,11 @@ def banner():
                                      {RESET}{S_RESET}"""
     print(font)
 
+# Function for removing ANSI color codes from save file.
+def strip_ansi_codes(text):
+    # Regex that matches most ANSI escape sequences.
+    ansi_escape = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
+    return ansi_escape.sub('', text)
 
 # Visual Risk Profile
 def display_risk_profile(port_list):
@@ -97,7 +100,6 @@ def display_risk_profile(port_list):
     print(f"")
     print(f"{CYAN}--- ANALYSIS ENDED ---{RESET}")
 
-
 # Set range ports, including the max port
 def start_multiscan(target, start_port, max_port, timeout=1.0):
     # Starts the logging of the scan time
@@ -108,7 +110,7 @@ def start_multiscan(target, start_port, max_port, timeout=1.0):
     open_port_numbers = []
     # Calculation for progress bar
     total_ports = max_port - start_port + 1
-    with tqdm(total=total_ports, desc=f"{BLUE}Scanning {B_STYLE}{target}{S_RESET} from [{start_port}] to [{max_port}]", unit="port") as progress_bar:
+    with tqdm(total=total_ports, desc=f"{BLUE}Scanning {B_STYLE}{target}{S_RESET} {BLUE}from [{start_port}] to [{max_port}]", unit="port") as progress_bar:
 
         # Set range ports, including the max port
         for port in range(start_port, max_port + 1):
@@ -196,8 +198,9 @@ def save_ports_to_file(target, port_list, file_name="port_results.txt"):
             with open(file_name, "w") as f:
                 f.write(f"Open ports for target IP {target}\n")
                 # Separate each line with \n at the end
-                for port in port_list:
-                    f.write(f"{port}\n")
+                for port_line in port_list:
+                    clean_line = strip_ansi_codes(port_line)
+                    f.write(f"{clean_line}\n")
                 # Print out the result of the saved file 
                 print(f"{GRAY}The results have been saved to the file:{RESET} {file_name}")
 
@@ -217,10 +220,8 @@ def save_ports_to_file(target, port_list, file_name="port_results.txt"):
 
 # Run the program
 if __name__ == "__main__":
-
     # Initiate/Runs the ASCII banner function
     banner()
-    
     # Set default timeout to 1s
     timeout = 1
 
