@@ -30,7 +30,7 @@ python multi_port_scanner.py
 6. Take a snack and a drink and enjoy the loading bar
 ```
 
-## Features
+## Features(Group)
 - [x] Single port check
 - [x] Multi-port scanning
 - [x] Service identification
@@ -42,14 +42,14 @@ python multi_port_scanner.py
 - [x] User friendly URL inputs
 - [x] Timeout function on ports
 
-## New Features
+## New Features(Daniel Hallgren)
 - [x] Timestamp och Time duration added for scan reporting.
 - [x] Enhanced visual output for better readability
 - [x] Colorful ASCII Banner -  utilizing Colorama features like (Fore and Style).
 - [x] Visiual Risk Profiler - Calculates the targets exposure based on open high risk ports. Provides a color coded indicator directly in the terminal.
 
 ## Testing
-Tested through scanme.nmap.org sites ports(1-100) and on my own home router. Testing was succesful!
+Tested through scanme.nmap.org sites ports(1-100) and on home router. Testing was succesful!
 
 ## Known Limitations
 No threading function(yet)
@@ -62,3 +62,4 @@ Troubleshooting
 Testing...and testing again
 Better Python and Github abilities
 
+2025, Daniel Hallgren, danielhallgren12@gmail.com
