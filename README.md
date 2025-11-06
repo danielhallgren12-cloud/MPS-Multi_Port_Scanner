@@ -1,4 +1,6 @@
-# Network Scanner
+# MPS - Multi Port Scanner
+<img width="717" height="308" alt="MPS" src="https://github.com/user-attachments/assets/0be669c6-2c82-4c87-9c44-4084dcce8cae" />
+
 
 ## Group Members
 - Björn
